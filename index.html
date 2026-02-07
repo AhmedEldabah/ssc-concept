@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SOCIAL Specialty Coffee | Full Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --gold: #d4af37;
+            --dark: #0f0f0f;
+            --charcoal: #181818;
+            --white: #ffffff;
+            --gray: #b0b0b0;
+            --talabat: #ff5a00;
+            --whatsapp: #25D366;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark); color: var(--white); overflow-x: hidden; position: relative; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+        .loader-icon { font-size: 3rem; color: var(--gold); animation: pulse 1.5s infinite; margin-bottom: 15px; }
+        .loader-text { letter-spacing: 5px; font-size: 0.8rem; text-transform: uppercase; color: #555; }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: transparent; z-index: 2000; }
+        .progress-bar { height: 3px; background: var(--gold); width: 0%; transition: width 0.1s; box-shadow: 0 0 10px var(--gold); }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none; }
+        .bg-icon { position: absolute; bottom: -100px; color: var(--gold); opacity: 0; font-size: 2rem; animation: floatUp linear infinite; }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.15; }
+            80% { opacity: 0.15; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes pulse { 0% { opacity: 0.5; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0.5; transform: scale(0.95); } }
+
+        /* --- UTILITY ANIMATIONS --- */
+        .fade-in-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .visible { opacity: 1; transform: translateY(0); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            background: rgba(15, 15, 15, 0.95); border-bottom: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px); transition: 0.3s;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 3px; color: var(--white); z-index: 1001; }
+        .logo span { color: var(--gold); }
+        
+        /* Desktop Nav */
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 1px; background: var(--gold); }
+
+        /* Mobile Nav Toggle */
+        .hamburger { display: none; cursor: pointer; z-index: 1001; font-size: 1.5rem; color: var(--white); }
+        
+        /* Mobile Nav Overlay */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+            background: var(--dark); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; transition: 0.4s; z-index: 1000;
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu a {
+            font-size: 1.5rem; margin: 15px 0; color: var(--white); text-decoration: none;
+            text-transform: uppercase; letter-spacing: 2px; font-weight: 300;
+        }
+        .mobile-menu a:hover { color: var(--gold); }
+
+        /* --- CONTENT WRAPPER --- */
+        section, header { position: relative; z-index: 1; }
+
+        /* --- HERO --- */
+        .hero {
+            height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(circle at center, rgba(30,30,30,0.4) 0%, rgba(15,15,15,1) 100%);
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: 4.5rem; font-weight: 300; letter-spacing: -2px; margin-bottom: 15px; text-shadow: 0 10px 30px rgba(0,0,0,0.5); line-height: 1.1; }
+        .hero p { color: var(--gold); letter-spacing: 6px; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 40px; }
+        
+        .hero-btn {
+            padding: 15px 40px; border: 1px solid var(--gold); color: var(--gold);
+            text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
+            font-size: 0.9rem; transition: 0.3s; margin-bottom: 20px;
+        }
+        .hero-btn:hover { background: var(--gold); color: black; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+
+        .scroll-indicator { animation: bounce 2s infinite; font-size: 1.5rem; color: #555; margin-top: 30px; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+        /* --- MENU LAYOUT --- */
+        .menu-section { padding: 80px 10%; }
+        .category-header { margin-bottom: 40px; border-bottom: 1px solid #333; padding-bottom: 15px; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 10px; }
+        .category-header h2 { font-size: 2.2rem; color: var(--gold); font-weight: 400; }
+        .category-header span { color: var(--gray); font-size: 1rem; letter-spacing: 1px; }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-bottom: 80px; }
+        
+        .menu-item {
+            background: rgba(25, 25, 25, 0.7);
+            padding: 25px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(5px); transition: 0.4s; display: flex; flex-direction: column; position: relative; overflow: hidden;
+        }
+        .menu-item:hover { transform: translateY(-5px); border-color: var(--gold); background: rgba(30, 30, 30, 0.9); }
+        
+        /* BADGES */
+        .badge {
+            position: absolute; top: 10px; right: 10px; background: var(--gold); color: black;
+            font-size: 0.6rem; font-weight: bold; padding: 4px 8px; border-radius: 4px; text-transform: uppercase;
+        }
+        .badge.new { background: var(--white); }
+        .badge.spicy { background: #e74c3c; color: white; }
+
+        .item-top { display: flex; justify-content: space-between; margin-bottom: 8px; align-items: baseline; }
+        .item-name { font-weight: 600; font-size: 1.1rem; color: var(--white); padding-right: 10px; }
+        .item-price { color: var(--gold); font-weight: 700; font-size: 1rem; white-space: nowrap; }
+        .item-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.4; }
+
+        /* --- SOCIAL PILLS --- */
+        .social-links-container { display: flex; gap: 15px; justify-content: center; margin-bottom: 60px; flex-wrap: wrap; }
+        .social-pill {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 25px; border-radius: 50px; border: 1px solid #333;
+            color: var(--white); text-decoration: none; font-weight: 600; transition: 0.3s;
+            background: rgba(255,255,255,0.05); font-size: 0.9rem;
+        }
+        .social-pill:hover { border-color: var(--gold); background: var(--gold); color: var(--dark); }
+        .social-pill.whatsapp:hover { border-color: var(--whatsapp); background: var(--whatsapp); color: white; }
+
+        /* --- INSTAGRAM GRID --- */
+        .insta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; justify-content: center; }
+        .insta-card { background: #000; border: 1px solid #222; border-radius: 8px; overflow: hidden; margin: 0 auto; width: 100%; max-width: 450px; }
+        .insta-header { padding: 15px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1a1a1a; }
+        .insta-profile-pic { width: 35px; height: 35px; background: var(--gold); border-radius: 50%; color: var(--dark); display: flex; justify-content: center; align-items: center; font-weight: bold; }
+        .insta-img { width: 100%; height: 350px; background-size: cover; background-position: center; }
+        .insta-actions { padding: 15px; display: flex; gap: 20px; font-size: 1.4rem; color: white; }
+        .insta-caption { padding: 0 15px 20px; font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+
+        /* --- LOCATIONS --- */
+        .locations { padding: 80px 10%; background: linear-gradient(to bottom, transparent, #080808); }
+        .loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .loc-card {
+            border: 1px solid #333; padding: 30px 20px; text-align: center;
+            background: rgba(20,20,20,0.8); transition: 0.4s; position: relative;
+        }
+        .loc-card:hover { border-color: var(--gold); transform: scale(1.02); }
+        .loc-icon { font-size: 2rem; color: var(--gold); margin-bottom: 20px; }
+
+        /* --- FLOATERS (Mobile Optimized) --- */
+        .talabat-cta {
+            position: fixed; bottom: 30px; right: 90px; 
+            background: var(--talabat); color: white; padding: 12px 25px; border-radius: 50px;
+            display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); z-index: 2000; transition: transform 0.2s; font-size: 0.9rem;
+        }
+        .whatsapp-cta {
+            position: fixed; bottom: 30px; right: 20px; 
+            background: var(--whatsapp); color: white; width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); z-index: 2000; font-size: 1.8rem; transition: transform 0.2s;
+        }
+        .talabat-cta:hover, .whatsapp-cta:hover { transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        footer { padding: 40px 10%; text-align: center; border-top: 1px solid #222; font-size: 0.8rem; color: #555; position: relative; z-index: 1; }
+        
+        /* --- MOBILE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; letter-spacing: -1px; }
+            .hero p { font-size: 0.8rem; letter-spacing: 3px; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            
+            .menu-section { padding: 60px 5%; }
+            .menu-grid { grid-template-columns: 1fr; } 
+            
+            .talabat-cta { bottom: 20px; right: 80px; padding: 10px 15px; }
+            .talabat-cta span { font-size: 0.8rem; }
+            .whatsapp-cta { bottom: 20px; right: 15px; width: 45px; height: 45px; font-size: 1.5rem; }
+            
+            .insta-grid { grid-template-columns: 1fr; }
+            .category-header { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-icon"><i class="fas fa-coffee"></i></div>
+        <div class="loader-text">Brewing Coffee...</div>
+    </div>
+
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <nav id="navbar">
+        <div class="logo">SOCIAL<span>.</span></div>
+        
+        <div class="nav-links">
+            <a href="#signatures" class="nav-link">Signatures</a>
+            <a href="#classics" class="nav-link">Classics</a>
+            <a href="#frappes" class="nav-link">Frappes</a>
+            <a href="#brunch" class="nav-link">Brunch</a>
+            <a href="#bakery" class="nav-link">Bakery</a>
+            <a href="#locations" class="nav-link">Branches</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#signatures" onclick="toggleMenu()">Signatures</a>
+        <a href="#classics" onclick="toggleMenu()">Classics</a>
+        <a href="#frappes" onclick="toggleMenu()">Frappes</a>
+        <a href="#brunch" onclick="toggleMenu()">Food & Brunch</a>
+        <a href="#bakery" onclick="toggleMenu()">Bakery</a>
+        <a href="#locations" onclick="toggleMenu()">Locations</a>
+        <a href="#social" onclick="toggleMenu()">Social</a>
+    </div>
+
+    <header class="hero">
+        <div class="fade-in-up">
+            <h1>THE MENU</h1>
+            <p>Specialty Coffee Roasters</p>
+            <a href="#signatures" class="hero-btn">View Full Menu</a>
+        </div>
+        <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+    </header>
+
+    <a href="https://www.talabat.com/egypt/restaurant/660391/social-specialty-coffee?aid=8074" target="_blank" class="talabat-cta">
+        <i class="fas fa-motorcycle"></i> <span>Order Now</span>
+    </a>
+    <a href="https://wa.me/201001063543" target="_blank" class="whatsapp-cta">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <section id="signatures" class="menu-section">
+        <div class="category-header fade-in-up">
+            <h2>Signatures</h2>
+            <span>Iced & Hot Specialties</span>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item fade-in-up">
+                <span class="badge">Best Seller</span>
+                <div class="item-top"><span class="item-name">Iced Spanish Latte</span><span class="item-price">155 EGP</span></div>
+                <div class="item-desc">Our signature. Sweet condensed milk, espresso, shaken with ice.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <span class="badge">Popular</span>
+                <div class="item-top"><span class="item-name">Iced Pistachio Latte</span><span class="item-price">210 EGP</span></div>
+                <div class="item-desc">Premium pistachio paste blended with milk and crushed pistachio.</div>
+            </div>
+            
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Salted Caramel Latte</span><span class="item-price">155 EGP</span></div>
+                <div class="item-desc">House-made salted caramel sauce. Perfectly balanced sweet and salty.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Hazelnut Charcoal</span><span class="item-price">165 EGP</span></div>
+                <div class="item-desc">Activated charcoal with hazelnut notes. A visual and flavorful experience.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">White Mocha</span><span class="item-price">150 EGP</span></div>
+                <div class="item-desc">White chocolate sauce melted into espresso and steamed milk.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Rose Latte</span><span class="item-price">160 EGP</span></div>
+                <div class="item-desc">Infused with natural rose water and garnished with edible rose petals.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Saffron Latte</span><span class="item-price">170 EGP</span></div>
+                <div class="item-desc">Luxurious blend of premium saffron strands and silky milk.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Peanut Butter Latte</span><span class="item-price">150 EGP</span></div>
+                <div class="item-desc">Rich latte infused with creamy peanut butter flavors.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Lotus Latte</span><span class="item-price">190 EGP</span></div>
+                <div class="item-desc">Latte with a sweet Lotus biscuit twist.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Nutella Latte</span><span class="item-price">170 EGP</span></div>
+                <div class="item-desc">Espresso meets creamy Nutella in this indulgent latte.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Toffee Nut Latte</span><span class="item-price">155 EGP</span></div>
+                <div class="item-desc">Warm toffee notes blended with espresso.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Lavender Latte</span><span class="item-price">150 EGP</span></div>
+                <div class="item-desc">Floral lavender notes infused with silky milk and espresso.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Hot Chocolate</span><span class="item-price">185 EGP</span></div>
+                <div class="item-desc">Rich, premium cocoa goodness.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Hot Matcha</span><span class="item-price">160 EGP</span></div>
+                <div class="item-desc">Japanese green tea matcha with steamed milk.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="classics" class="menu-section">
+        <div class="category-header fade-in-up">
+            <h2>Classics & Brew</h2>
+            <span>Espresso Bar</span>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Double Espresso</span><span class="item-price">60 EGP</span></div>
+                <div class="item-desc">A pure, concentrated double shot of our house blend.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Americano</span><span class="item-price">90 EGP</span></div>
+                <div class="item-desc">Double espresso diluted with hot water. Rich and bold.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Flat White</span><span class="item-price">110 EGP</span></div>
+                <div class="item-desc">Silky micro-foam poured over a double ristretto.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Cortado</span><span class="item-price">100 EGP</span></div>
+                <div class="item-desc">Equal parts espresso and warm milk. Small and strong.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Piccolo</span><span class="item-price">95 EGP</span></div>
+                <div class="item-desc">A single ristretto shot topped with warm silky milk.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Cappuccino</span><span class="item-price">105 EGP</span></div>
+                <div class="item-desc">One third espresso, one third milk, one third foam.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Caffe Latte</span><span class="item-price">125 EGP</span></div>
+                <div class="item-desc">Espresso with plenty of steamed milk and a thin layer of foam.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">V60 Drip</span><span class="item-price">120 EGP</span></div>
+                <div class="item-desc">Manual pour-over. Notes of Ethiopian or Colombian beans.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Chemex</span><span class="item-price">130 EGP</span></div>
+                <div class="item-desc">Clean, bright, and tea-like cup.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Cold Brew</span><span class="item-price">130 EGP</span></div>
+                <div class="item-desc">Slow-steeped for 18 hours. Smooth and low acidity.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="frappes" class="menu-section">
+        <div class="category-header fade-in-up">
+            <h2>Ice Blended Frappes</h2>
+            <span>Cold & Creamy</span>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Salted Caramel Frappe</span><span class="item-price">150 EGP</span></div>
+                <div class="item-desc">Frozen latte with sweet and salty caramel flavor.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Spanish Latte Frappe</span><span class="item-price">150 EGP</span></div>
+                <div class="item-desc">Creamy blend of espresso, condensed milk, and ice.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">White Mocha Frappe</span><span class="item-price">185 EGP</span></div>
+                <div class="item-desc">Silky white mocha frappe with espresso and crushed ice.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Lotus Frappe</span><span class="item-price">200 EGP</span></div>
+                <div class="item-desc">Sweet Lotus biscuit frappe flavor with espresso.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Pistachio Frappe</span><span class="item-price">220 EGP</span></div>
+                <div class="item-desc">Nutty pistachio frappe with espresso.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Nutella Frappe</span><span class="item-price">180 EGP</span></div>
+                <div class="item-desc">Espresso frappe blended with Nutella.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Hazelnut Frappe</span><span class="item-price">160 EGP</span></div>
+                <div class="item-desc">Nutty and creamy hazelnut flavor frappe.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Peanut Butter Frappe</span><span class="item-price">150 EGP</span></div>
+                <div class="item-desc">Creamy peanut butter frappe with espresso.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Matcha Frappe</span><span class="item-price">185 EGP</span></div>
+                <div class="item-desc">Iced blended matcha frappe made with milk.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="brunch" class="menu-section">
+        <div class="category-header fade-in-up">
+            <h2>Food & Brunch</h2>
+            <span>Sandwiches & Salads</span>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item fade-in-up">
+                <span class="badge">Must Try</span>
+                <div class="item-top"><span class="item-name">Salmon Pistachio</span><span class="item-price">226 EGP</span></div>
+                <div class="item-desc">Smoked salmon, labneh, pistachio, avocado on sourdough.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Grilled Chicken Sandwich</span><span class="item-price">250 EGP</span></div>
+                <div class="item-desc">Grilled chicken with fresh greens and garlic sauce in crispy bread.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Chicken Focaccia</span><span class="item-price">330 EGP</span></div>
+                <div class="item-desc">Grilled chicken with fresh buffalo mozzarella and pesto on focaccia.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Roast Beef Sandwich</span><span class="item-price">108 EGP</span></div>
+                <div class="item-desc">Roast beef, rocca, red cheddar, dijon mustard in brown baguette.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Tuna Melt</span><span class="item-price">85 EGP</span></div>
+                <div class="item-desc">Tuna, onion, mozzarella, mayo in multi-cereal toast.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Social Burger</span><span class="item-price">280 EGP</span></div>
+                <div class="item-desc">Angus beef patty, cheddar, caramelized onions, secret sauce.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Chicken Halloumi Salad</span><span class="item-price">350 EGP</span></div>
+                <div class="item-desc">Grilled chicken, crispy halloumi, labneh, caramelized walnuts.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Steak Salad</span><span class="item-price">148 EGP</span></div>
+                <div class="item-desc">Beef fillet, bacon, cherry tomato, balsamic vinegar.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Tuna Fusilli Pesto</span><span class="item-price">270 EGP</span></div>
+                <div class="item-desc">Fusilli pasta mixed with tuna, pesto sauce, and vegetables.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Caesar Salad</span><span class="item-price">230 EGP</span></div>
+                <div class="item-desc">Romaine lettuce, parmesan, croutons, grilled chicken, caesar dressing.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bakery" class="menu-section">
+        <div class="category-header fade-in-up">
+            <h2>Bakery</h2>
+            <span>Sweet & Savory</span>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item fade-in-up">
+                <span class="badge">Famous</span>
+                <div class="item-top"><span class="item-name">San Sebastian</span><span class="item-price">85 EGP</span></div>
+                <div class="item-desc">Creamy burnt basque cheesecake.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">San Sebastian Brownie</span><span class="item-price">210 EGP</span></div>
+                <div class="item-desc">A decadent fusion of fudgy brownie and creamy cheesecake.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Almond Croissant</span><span class="item-price">57 EGP</span></div>
+                <div class="item-desc">Twice-baked croissant filled with almond frangipane.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Plain Croissant</span><span class="item-price">45 EGP</span></div>
+                <div class="item-desc">Classic French butter croissant, flaky and golden.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Pain au Chocolat</span><span class="item-price">55 EGP</span></div>
+                <div class="item-desc">Buttery pastry filled with sticks of rich dark chocolate.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Zaatar & Cream Cheese</span><span class="item-price">130 EGP</span></div>
+                <div class="item-desc">Croissant filled with savory zaatar blend and cream cheese.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Pain Suisse Salami</span><span class="item-price">150 EGP</span></div>
+                <div class="item-desc">Flaky pastry layered with salami slices and cheese.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Pecan Cheesecake</span><span class="item-price">210 EGP</span></div>
+                <div class="item-desc">Rich cheesecake topped with caramelized pecans.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Blueberry Lemon Danish</span><span class="item-price">120 EGP</span></div>
+                <div class="item-desc">Danish with blueberry, grape and lemon filling.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Chocolate Brownie</span><span class="item-price">75 EGP</span></div>
+                <div class="item-desc">Rich and fudgy chocolate brownie.</div>
+            </div>
+             <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Salted Caramel Eclair</span><span class="item-price">51 EGP</span></div>
+                <div class="item-desc">Choux pastry filled with caramel cream.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Chocolate Eclair</span><span class="item-price">90 EGP</span></div>
+                <div class="item-desc">Choux pastry filled with rich chocolate cream.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Apple Cinnamon Cake</span><span class="item-price">120 EGP</span></div>
+                <div class="item-desc">Soft cake with caramelized apple layers and cinnamon.</div>
+            </div>
+            <div class="menu-item fade-in-up">
+                <div class="item-top"><span class="item-name">Choco Chip Cookie</span><span class="item-price">60 EGP</span></div>
+                <div class="item-desc">Warm, soft-baked cookie loaded with Belgian chocolate chunks.</div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="social" class="menu-section" style="background: rgba(0,0,0,0.3);">
+        <div class="category-header fade-in-up">
+            <h2>Social Vibes</h2>
+            <span>@socialspecialtycoffee</span>
+        </div>
+        
+        <div class="social-links-container fade-in-up">
+            <a href="https://www.instagram.com/socialspecialtycoffee" target="_blank" class="social-pill">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://www.facebook.com/socialspecialtycoffee" target="_blank" class="social-pill">
+                <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="https://wa.me/201001063543" target="_blank" class="social-pill whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+
+        <div class="insta-grid">
+            <div class="insta-card fade-in-up">
+                <div class="insta-header">
+                    <div class="insta-profile-pic">S</div>
+                    <div class="insta-info">
+                        <div class="insta-name">socialspecialtycoffee</div>
+                        <div class="insta-loc">Cairo, Egypt</div>
+                    </div>
+                </div>
+                <div class="insta-img" style="background-image: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="insta-actions">
+                    <i class="far fa-heart"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+                <div class="insta-caption">
+                    <b>socialspecialtycoffee</b> Pouring perfection every single time. ☕✨
+                </div>
+            </div>
+             <div class="insta-card fade-in-up">
+                <div class="insta-header">
+                    <div class="insta-profile-pic">S</div>
+                    <div class="insta-info">
+                        <div class="insta-name">socialspecialtycoffee</div>
+                        <div class="insta-loc">Sheikh Zayed</div>
+                    </div>
+                </div>
+                <div class="insta-img" style="background-image: url('https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="insta-actions">
+                    <i class="far fa-heart"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+                <div class="insta-caption">
+                    <b>socialspecialtycoffee</b> Sunsets and Iced Spanish Lattes at The Isle. 🌅🧊
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="locations" class="locations">
+        <div class="category-header fade-in-up">
+            <h2>Branches</h2>
+            <span>Visit Us</span>
+        </div>
+        <div class="loc-grid">
+            <div class="loc-card fade-in-up">
+                <i class="fas fa-map-marker-alt loc-icon"></i>
+                <h3>Zamalek</h3>
+                <p style="color: #999;">9 Brazil Street</p>
+            </div>
+            <div class="loc-card fade-in-up">
+                <i class="fas fa-water loc-icon"></i>
+                <h3>New Cairo</h3>
+                <p style="color: #999;">5A Waterway & Nox</p>
+            </div>
+            <div class="loc-card fade-in-up">
+                <i class="fas fa-tree loc-icon"></i>
+                <h3>Sheikh Zayed</h3>
+                <p style="color: #999;">The Isle Mall</p>
+            </div>
+            <div class="loc-card fade-in-up">
+                <i class="fas fa-building loc-icon"></i>
+                <h3>6th of October</h3>
+                <p style="color: #999;">Mall of Arabia</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; AHMED ELDABAH.</p>
+    </footer>
+
+    <script>
+        // 1. PRELOADER
+        window.onload = function() {
+            setTimeout(function() {
+                var preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 1000);
+        };
+
+        // 2. MOBILE MENU TOGGLE
+        function toggleMenu() {
+            var menu = document.getElementById('mobileMenu');
+            var icon = document.querySelector('.hamburger i');
+            menu.classList.toggle('active');
+            if(menu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // 3. BACKGROUND ANIMATION
+        const bgContainer = document.getElementById('bgAnimation');
+        const icons = ['fa-mug-hot', 'fa-coffee', 'fa-mug-saucer', 'fa-seedling'];
+        function createIcon() {
+            const icon = document.createElement('i');
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+            icon.classList.add('fas', randomIcon, 'bg-icon');
+            icon.style.left = Math.random() * 95 + 'vw';
+            icon.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+            icon.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            bgContainer.appendChild(icon);
+            setTimeout(() => { icon.remove(); }, 25000);
+        }
+        setInterval(createIcon, 1500);
+        for(let i=0; i<5; i++) createIcon();
+
+        // 4. SCROLL REVEAL & PROGRESS
+        const elementsToReveal = document.querySelectorAll('.fade-in-up');
+        const progressBar = document.getElementById('progressBar');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            const windowHeight = window.innerHeight;
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - windowHeight;
+            if(docHeight > 0) {
+                 const scrollPercent = (scrollTop / docHeight) * 100;
+                 progressBar.style.width = scrollPercent + '%';
+            }
+            elementsToReveal.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) {
+                    el.classList.add('visible');
+                }
+            });
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - windowHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+
+</body>
+</html>
